@@ -6,6 +6,18 @@ This changelog was backfilled from Git tags, annotated tag messages, and commit
 history. Versions are listed newest first. There is no `v0.6.0` entry because
 there is no `v0.6.0` tag in this repository.
 
+## Unreleased
+
+### Added
+
+- Windows support from PowerShell, with no compiled Windows program: `windows/install.ps1` installs the Linux yolobox and a wrapper (`yolobox.ps1`) that runs it inside WSL 2, in either a Podman machine or a regular distro such as Ubuntu. The installer offers to install Podman in the distro when it is missing. The wrapper translates drive paths (`D:\x` → `/mnt/d/x`), reads config from the Windows profile, forwards API keys, and routes `yolobox upgrade` and `yolobox uninstall --force` through the installer.
+- `YOLOBOX_HOST_HOME` points host config lookups (agent config sync, `.gitconfig`, global config, `~` in user paths) at another home without changing `HOME`. The Windows wrapper uses it for the Windows profile.
+- With `--open-bridge`, a yolobox running inside WSL opens URLs in the Windows default browser.
+
+### Fixed
+
+- Inside WSL, runtime detection skips the `docker` script that Docker Desktop leaves on the Windows PATH, which only prints an error in distros without Docker Desktop integration.
+
 ## v0.19.14 - 2026-11-27
 
 ### Added
