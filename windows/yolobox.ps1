@@ -197,9 +197,12 @@ $script:ExitCode = 0
 function Invoke-Yolobox([object[]]$Arguments) {
     # `yolobox upgrade` replaces this installation, which only the installer
     # can do; the Linux binary would try to update itself in place.
-    if ($Arguments.Count -gt 0 -and [string]$Arguments[0] -eq 'upgrade') {
+    # Afterwards the new binary only refreshes the image. `upgrade --check`
+    # and `--help` change nothing, so they go straight to the binary.
+    $extraEnv = @()
+    if ($Arguments.Count -eq 1 -and [string]$Arguments[0] -eq 'upgrade') {
         Invoke-Installer @{ Upgrade = $true }
-        return
+        $extraEnv = @('YOLOBOX_UPGRADE_IMAGE_ONLY=1')
     }
 
     $target = Get-WslTarget (Join-Path $PSScriptRoot 'install.json')
@@ -254,7 +257,7 @@ function Invoke-Yolobox([object[]]$Arguments) {
         $parts = @($savedWslEnv -split ':' | Where-Object { $_ }) + $forward.ToArray()
         $env:WSLENV = ($parts | Select-Object -Unique) -join ':'
 
-        $wslArgs = @('-d', $distro, '--cd', $cwd, '--exec', 'env', "YOLOBOX_HOST_HOME=$hostHome", $linuxBin) + $translated
+        $wslArgs = @('-d', $distro, '--cd', $cwd, '--exec', 'env', "YOLOBOX_HOST_HOME=$hostHome") + $extraEnv + @($linuxBin) + $translated
         if ($env:YOLOBOX_WRAPPER_DEBUG -eq '1') {
             [Console]::Error.WriteLine("wsl.exe $($wslArgs -join ' ')")
             [Console]::Error.WriteLine("WSLENV=$env:WSLENV")

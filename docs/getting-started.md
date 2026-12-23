@@ -69,7 +69,7 @@ How it fits together:
 - `--open-bridge` opens URLs in your Windows browser. `--clipboard` is not supported on Windows yet.
 - To switch between a Podman machine and a WSL distro, rerun the installer with another `-Distro`. Each has its own yolobox volumes, so agent logins are separate.
 - In a WSL distro that has both Docker and Podman, yolobox picks Docker, as on Linux. Set `runtime = "podman"` in the config to change that.
-- `yolobox upgrade` reruns the installer. `yolobox uninstall --force` removes yolobox's config and volumes, then the installation. To remove only the installation, run `install.ps1 -Uninstall`.
+- `yolobox upgrade` reruns the installer and pulls the latest image. `yolobox uninstall --force` removes yolobox's config and volumes, then the installation. To remove only the installation, run `install.ps1 -Uninstall`.
 
 Optional environment variables for the wrapper:
 

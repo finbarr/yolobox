@@ -229,6 +229,11 @@ func upgradeYolobox(args []string) error {
 		return err
 	}
 
+	// The Windows installer has already replaced the binary at this point.
+	if os.Getenv(upgradeImageOnlyEnv) == "1" && !opts.Check {
+		return pullLatestImage()
+	}
+
 	info("Checking for updates...")
 
 	client := &http.Client{Timeout: 30 * time.Second}
@@ -321,6 +326,14 @@ func upgradeYolobox(args []string) error {
 		printPostUpgradeNotes(latest)
 	}
 
+	return pullLatestImage()
+}
+
+// upgradeImageOnlyEnv makes `yolobox upgrade` refresh only the image. The
+// Windows wrapper sets it because its installer owns the binary.
+const upgradeImageOnlyEnv = "YOLOBOX_UPGRADE_IMAGE_ONLY"
+
+func pullLatestImage() error {
 	info("Pulling latest Docker image...")
 	cfg := defaultConfig()
 	runtimePath, err := resolveRuntime(cfg.Runtime)
