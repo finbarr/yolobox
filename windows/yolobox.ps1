@@ -275,7 +275,7 @@ function Invoke-Yolobox([object[]]$Arguments) {
     # The Linux binary removes its config, volumes and itself; the installer
     # then removes this wrapper and its PATH entry.
     if ($script:ExitCode -eq 0 -and $Arguments.Count -gt 0 -and [string]$Arguments[0] -eq 'uninstall' -and ($Arguments -contains '--force')) {
-        Invoke-Installer @{ Uninstall = $true }
+        Invoke-Installer @{ Uninstall = $true; NoDataNote = $true }
     }
 }
 

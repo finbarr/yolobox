@@ -52,6 +52,10 @@
     Remove the install folder and its PATH entry. Does not touch yolobox's
     config or volumes; use `yolobox uninstall --force` for those.
 
+.PARAMETER NoDataNote
+    With -Uninstall, do not mention the remaining config and volumes. Used by
+    `yolobox uninstall`, which has already dealt with them.
+
 .PARAMETER Yes
     Answer yes to the installer's questions: installing Podman in the WSL
     distro, and allowing local scripts for the current user.
@@ -74,6 +78,7 @@ param(
     [string]$Distro,
     [switch]$Upgrade,
     [switch]$Uninstall,
+    [switch]$NoDataNote,
     [switch]$Yes,
     [switch]$NoPathUpdate
 )
@@ -143,8 +148,10 @@ function Remove-Installation {
     } else {
         Write-Step "$InstallDir does not exist"
     }
-    Write-Host ''
-    Write-Step 'yolobox config and volumes are untouched; `yolobox uninstall --force` removes them.'
+    if (-not $NoDataNote) {
+        Write-Host ''
+        Write-Step 'yolobox config and volumes are untouched.'
+    }
     Write-Host ''
 }
 
